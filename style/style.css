@@ -78,3 +78,9 @@ main section {
 .footer a {
   color: dimgray;
 }
+
+.links-grid{
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: 200px 200px;
+}
