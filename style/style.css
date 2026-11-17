@@ -10,6 +10,10 @@ body {
   line-height: 1.5;
 }
 
+h1, h2, h4, p {
+  margin: 0;
+}
+
 .wrap {
   max-width: 1040px;
   margin: 0 auto;
@@ -51,10 +55,112 @@ main section {
   max-width: 1040px;
   margin: 0 auto;
   padding: 60px 16px;
+  border-bottom: 1px solid lightgray;
+}
+
+main section:last-child {
+  border-bottom: none;
+}
+
+section > p:first-child {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: dimgray;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 60px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+section p {
+  max-width: 700px;
+  margin-bottom: 15px;
+}
+
+.lead {
+  font-size: 20px;
+  color: dimgray;
+}
+
+.button {
+  margin-top: 10px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 30px;
+  background-color: royalblue;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: 0.8;
+}
+
+.product-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 50px;
+}
+
+.product-wrap img {
+  width: 110px;
+  height: 130px;
+  object-fit: contain;
+  padding: 10px;
+  border-radius: 14px;
+  background-color: whitesmoke;
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.link-card {
+  background-color: whitesmoke;
+  border-radius: 16px;
+}
+
+.link-card a {
+  display: block;
+  padding: 20px;
+  color: black;
+  text-decoration: none;
+}
+
+.link-card h4 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.link-card p {
+  font-size: 15px;
+  color: dimgray;
+  margin-bottom: 10px;
+}
+
+.link-card span {
+  font-size: 14px;
+  color: royalblue;
+}
+
+.link-card a:hover h4 {
+  color: royalblue;
 }
 
 .footer {
-  margin-top: 40px;
   padding: 25px 0;
   border-top: 1px solid lightgray;
   font-size: 14px;
@@ -77,10 +183,4 @@ main section {
 
 .footer a {
   color: dimgray;
-}
-
-.links-grid{
-  display: grid;
-  grid-template-columns: auto auto auto;
-  grid-template-rows: 200px 200px;
 }
