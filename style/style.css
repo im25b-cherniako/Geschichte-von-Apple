@@ -23,6 +23,7 @@ h1, h2, h4, p {
 .header {
   position: sticky;
   top: 0;
+  z-index: 1;
   background-color: white;
   border-bottom: 1px solid lightgray;
 }
@@ -183,4 +184,135 @@ section p {
 
 .footer a {
   color: dimgray;
+}
+
+.timeline {
+  background: linear-gradient(royalblue, royalblue) center / 0.25em 100% no-repeat;
+}
+
+.station {
+  position: relative;
+  display: flex;
+  padding: 1em 0;
+}
+
+.station.r {
+  justify-content: flex-end;
+}
+
+.yr {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 5em;
+  line-height: 5em;
+  border-radius: 50%;
+  background-color: midnightblue;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  width: 40%;
+  padding: 1em;
+  border: none;
+  border-radius: 1em;
+  background: none;
+  font: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+.station.r .entry {
+  flex-direction: row-reverse;
+  text-align: left;
+}
+
+.entry:hover {
+  background-color: aliceblue;
+}
+
+.entry img {
+  flex: none;
+  width: 8em;
+  height: 8em;
+  object-fit: contain;
+  padding: 1em;
+  border-radius: 50%;
+  background-color: lavender;
+}
+
+.title {
+  display: block;
+  font-size: 2em;
+  color: royalblue;
+}
+
+.description {
+  display: block;
+  margin-bottom: 0.5em;
+}
+
+.open {
+  font-size: 1em;
+  color: royalblue;
+}
+
+.new, .close {
+  padding: 0.4em 1em;
+  border: none;
+  border-radius: 0.4em;
+  background-color: royalblue;
+  color: white;
+  font-weight: bold;
+}
+
+.new {
+  margin-left: 0.5em;
+  font-size: 0.4em;
+  background-color: skyblue;
+}
+
+[popover] {
+  max-width: 35em;
+  padding: 0;
+  border: 0.1em solid lightgray;
+  border-radius: 1em;
+}
+
+.dialog-top {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 1.5em;
+  background-color: royalblue;
+  color: white;
+}
+
+.dialog-top img {
+  width: 6em;
+  height: 6em;
+  object-fit: contain;
+  border-radius: 0.8em;
+  background-color: white;
+}
+
+.dialog-body {
+  padding: 1.5em;
+}
+
+.dialog-body h3 {
+  margin: 0;
+  color: royalblue;
+}
+
+.dialog-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1em;
 }
