@@ -10,8 +10,12 @@ body {
   line-height: 1.5;
 }
 
-h1, h2, h4, p {
+h1, h2, h3, h4, p {
   margin: 0;
+}
+
+img {
+  max-width: 100%;
 }
 
 .wrap {
@@ -43,7 +47,8 @@ nav.top a {
   white-space: nowrap;
 }
 
-nav.top a:hover {
+nav.top a:hover,
+nav.top a[aria-current="page"] {
   color: royalblue;
 }
 
@@ -76,6 +81,10 @@ h1 {
   margin-bottom: 15px;
 }
 
+main > .wrap > h1 {
+  margin-top: 60px;
+}
+
 h2 {
   font-size: 34px;
   margin-bottom: 15px;
@@ -100,6 +109,11 @@ section p {
   color: white;
   font-size: 15px;
   cursor: pointer;
+}
+
+a.button {
+  display: inline-block;
+  text-decoration: none;
 }
 
 .button:hover {
@@ -129,6 +143,14 @@ section p {
   margin-top: 30px;
 }
 
+.links-grid.zwei-spalten,
+.software-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 30px;
+}
+
 .link-card {
   background-color: whitesmoke;
   border-radius: 16px;
@@ -141,12 +163,16 @@ section p {
   text-decoration: none;
 }
 
-.link-card h4 {
+.link-card h4,
+.info-card h4,
+.software-card h4 {
   font-size: 18px;
   margin-bottom: 8px;
 }
 
-.link-card p {
+.link-card p,
+.info-card p,
+.software-card p {
   font-size: 15px;
   color: dimgray;
   margin-bottom: 10px;
@@ -159,6 +185,107 @@ section p {
 
 .link-card a:hover h4 {
   color: royalblue;
+}
+
+.info-card,
+.software-card {
+  background-color: whitesmoke;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.info-card span {
+  font-size: 14px;
+  font-weight: bold;
+  color: royalblue;
+}
+
+.info-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.info-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background-color: white;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.bild {
+  margin-bottom: 20px;
+}
+
+.bild img {
+  width: 170px;
+  height: 190px;
+  object-fit: contain;
+  padding: 10px;
+  border-radius: 14px;
+  background-color: whitesmoke;
+}
+
+.bildtext {
+  font-size: 13px;
+  color: dimgray;
+}
+
+.term {
+  background-color: whitesmoke;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+section ul {
+  max-width: 700px;
+  padding-left: 20px;
+  margin: 0 0 15px;
+}
+
+section li {
+  margin-bottom: 8px;
+}
+
+.balken-liste {
+  max-width: 720px;
+  margin: 25px 0 10px;
+}
+
+.balken-zeile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.balken-zeile .name {
+  width: 170px;
+}
+
+.balken {
+  flex: 1;
+  height: 22px;
+  background-color: whitesmoke;
+  border-radius: 6px;
+}
+
+.fuellung {
+  height: 100%;
+  background-color: royalblue;
+  border-radius: 6px;
+}
+
+.balken-zeile .wert {
+  width: 80px;
+  text-align: right;
+  color: dimgray;
 }
 
 .footer {
@@ -272,6 +399,10 @@ section p {
   font-weight: bold;
 }
 
+.close {
+  cursor: pointer;
+}
+
 .new {
   margin-left: 0.5em;
   font-size: 0.4em;
@@ -311,8 +442,77 @@ section p {
   color: royalblue;
 }
 
+.dialog-body p {
+  margin-bottom: 1em;
+}
+
 .dialog-row {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5em;
   margin-bottom: 1em;
+}
+
+@media (max-width: 720px) {
+  h1 {
+    font-size: 40px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  main section {
+    padding: 40px 16px;
+  }
+
+  .links-grid,
+  .links-grid.zwei-spalten,
+  .software-wrap {
+    grid-template-columns: auto;
+  }
+
+  .product-wrap img {
+    width: 85px;
+    height: 95px;
+  }
+
+  .balken-zeile .name {
+    width: 110px;
+    font-size: 13px;
+  }
+
+  .timeline {
+    background-position: 2.5em 0;
+  }
+
+  .station,
+  .station.r {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 6em;
+  }
+
+  .yr {
+    top: 2em;
+    left: 2.5em;
+    translate: -50% 0;
+  }
+
+  .entry,
+  .station.r .entry {
+    width: 100%;
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .entry img {
+    width: 5em;
+    height: 5em;
+  }
+
+  .title {
+    font-size: 1.4em;
+  }
 }
