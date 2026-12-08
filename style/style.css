@@ -435,12 +435,12 @@ section li {
   margin-bottom: 1em;
 }
 
-.dialog-row {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5em;
-  margin-bottom: 1em;
+.product-input {
+  padding: 12px;
+  border-radius: 6px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  width: 100%;
 }
 
 @media (max-width: 720px) {
