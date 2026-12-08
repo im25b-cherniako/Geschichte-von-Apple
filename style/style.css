@@ -140,7 +140,7 @@ a.button {
   margin-top: 30px;
 }
 
-.links-grid.zwei-spalten,
+.links-grid.two-columns,
 .software-wrap {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -216,11 +216,11 @@ a.button {
   margin-top: 12px;
 }
 
-.bild {
+.image {
   margin-bottom: 20px;
 }
 
-.bild img {
+.image img {
   width: 170px;
   height: 190px;
   object-fit: contain;
@@ -229,7 +229,7 @@ a.button {
   background-color: whitesmoke;
 }
 
-.bildtext {
+.caption {
   font-size: 13px;
   color: dimgray;
 }
@@ -244,36 +244,36 @@ section li {
   margin-bottom: 8px;
 }
 
-.balken-liste {
+.bar-list {
   max-width: 720px;
   margin: 25px 0 10px;
 }
 
-.balken-zeile {
+.bar-row {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 12px;
 }
 
-.balken-zeile .name {
+.bar-row .name {
   width: 170px;
 }
 
-.balken {
+.bar {
   flex: 1;
   height: 22px;
   background-color: whitesmoke;
   border-radius: 6px;
 }
 
-.fuellung {
+.fill {
   height: 100%;
   background-color: royalblue;
   border-radius: 6px;
 }
 
-.balken-zeile .wert {
+.bar-row .value {
   width: 80px;
   text-align: right;
   color: dimgray;
@@ -305,7 +305,7 @@ section li {
 }
 
 .timeline {
-  background: linear-gradient(royalblue, royalblue) center / 0.25em 100% no-repeat;
+  background: linear-gradient(darkgray, darkgray) center / 0.25em 100% no-repeat;
 }
 
 .station {
@@ -326,7 +326,7 @@ section li {
   width: 5em;
   line-height: 5em;
   border-radius: 50%;
-  background-color: midnightblue;
+  background-color: black;
   color: white;
   font-weight: bold;
   text-align: center;
@@ -352,7 +352,7 @@ section li {
 }
 
 .entry:hover {
-  background-color: aliceblue;
+  background-color: whitesmoke;
 }
 
 .entry img {
@@ -362,13 +362,13 @@ section li {
   object-fit: contain;
   padding: 1em;
   border-radius: 50%;
-  background-color: lavender;
+  background-color: whitesmoke;
 }
 
 .title {
   display: block;
   font-size: 2em;
-  color: royalblue;
+  color: black;
 }
 
 .description {
@@ -377,14 +377,14 @@ section li {
 }
 
 .open {
-  color: royalblue;
+  color: dimgray;
 }
 
 .new, .close {
   padding: 0.4em 1em;
   border: none;
   border-radius: 0.4em;
-  background-color: royalblue;
+  background-color: black;
   color: white;
   font-weight: bold;
 }
@@ -396,7 +396,7 @@ section li {
 .new {
   margin-left: 0.5em;
   font-size: 0.4em;
-  background-color: skyblue;
+  background-color: gray;
 }
 
 [popover] {
@@ -411,36 +411,91 @@ section li {
   align-items: center;
   gap: 1em;
   padding: 1.5em;
-  background-color: royalblue;
-  color: white;
+  background-color: whitesmoke;
 }
 
 .dialog-top img {
   width: 6em;
   height: 6em;
   object-fit: contain;
-  border-radius: 0.8em;
-  background-color: white;
 }
 
 .dialog-body {
   padding: 1.5em;
 }
 
-.dialog-body h3 {
-  color: royalblue;
-}
-
 .dialog-body p {
   margin-bottom: 1em;
 }
 
+.search-card {
+  padding: 2em;
+  border-radius: 1.5em;
+  background-color: whitesmoke;
+}
+
 .product-input {
-  padding: 12px;
-  border-radius: 6px;
-  box-sizing: border-box;
-  border: 1px solid #ccc;
   width: 100%;
+  padding: 1em 1.5em;
+  border: 0.1em solid lightgray;
+  border-radius: 3em;
+  font-size: 1em;
+}
+
+.search-card h3 {
+  margin: 1.5em 0 1em 1.5em;
+}
+
+.search-card ul {
+  max-width: none;
+  padding: 0;
+  list-style: none;
+}
+
+.deviceList {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  margin-bottom: 1em;
+  padding: 1.5em;
+  border-radius: 1.5em;
+  background-color: white;
+}
+
+.deviceList img {
+  width: 14em;
+  height: 9em;
+  padding: 1em;
+  object-fit: contain;
+  border-radius: 1em;
+  background-color: whitesmoke;
+}
+
+.device-text {
+  padding-left: 2em;
+  border-left: 0.1em solid lightgray;
+}
+
+.device-text p {
+  margin-bottom: 0.5em;
+}
+
+.device-text span {
+  display: inline-block;
+  width: 8em;
+  color: gray;
+}
+
+.hidden {
+  display: none;
+}
+
+.more-button {
+  border: none;
+  background: none;
+  color: royalblue;
+  font-size: 1em;
+  cursor: pointer;
 }
 
 @media (max-width: 720px) {
@@ -462,7 +517,7 @@ section li {
   }
 
   .links-grid,
-  .links-grid.zwei-spalten,
+  .links-grid.two-columns,
   .software-wrap {
     grid-template-columns: auto;
   }
@@ -472,7 +527,17 @@ section li {
     height: 95px;
   }
 
-  .balken-zeile .name {
+  .deviceList {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .device-text {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .bar-row .name {
     width: 110px;
     font-size: 13px;
   }

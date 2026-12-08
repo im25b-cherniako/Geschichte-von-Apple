@@ -1,6 +1,8 @@
 const URL = "https://api.appledb.dev";
-const info = document.getElementsByClassName("info-card")[0];
+const info = document.getElementsByClassName("search-card")[0];
 const input = document.getElementsByClassName("product-input")[0];
+
+input.addEventListener("keypress", handleEnter);
 
 async function handleEnter(event) {
     if (event.key === "Enter") {
@@ -16,19 +18,29 @@ async function handleEnter(event) {
 
         
         const h3 = document.createElement("h3");
-        h3.style.marginTop = "15px";
         h3.textContent = "Ihre Produkte:";
 
         const deviceList = document.createElement("ul");
 
-        filteredDevices.forEach((element) => {
+        filteredDevices.forEach((element, index) => {
             const image = findImage(images, element.imageKey);
             const imageUrl = getImage(image);
             const container = displayDevice(element, imageUrl);
+            if (index >= 3) {
+                container.classList.add("hidden");
+            }
             deviceList.appendChild(container);
         })
         info.appendChild(h3);
         info.appendChild(deviceList);
+
+        if (filteredDevices.length > 3) {
+            const moreButton = document.createElement("button");
+            moreButton.className = "more-button";
+            moreButton.textContent = "Mehr anzeigen";
+            moreButton.addEventListener("click", () => showMore(deviceList, moreButton));
+            info.appendChild(moreButton);
+        }
     }
 }
 
@@ -46,37 +58,55 @@ function displayDevice(deviceData, image) {
 
     const container = document.createElement("li");
     container.className = "deviceList";
-    const h4 = document.createElement("h4");
+    const text = document.createElement("div");
+    text.className = "device-text";
     const deviceName = document.createElement("p");
     const deviceType = document.createElement("p");
-    const img = document.createElement("img");
 
-    img.src = image;
-    img.alt = deviceData.name;
-    container.appendChild(img);
-    console.log(img.src);
+    if (image) {
+        const img = document.createElement("img");
+        img.src = image;
+        img.alt = deviceData.name;
+        container.appendChild(img);
+    }
 
-    deviceName.textContent = deviceData.name;
-    deviceType.textContent = `Typ: ${deviceData.type}`;
+    deviceName.innerHTML = `<span>Name:</span> <b>${deviceData.name}</b>`;
+    deviceType.innerHTML = `<span>Typ:</span> ${deviceData.type}`;
 
-    container.appendChild(h4);
-    container.appendChild(deviceName);
+    text.appendChild(deviceName);
+    text.appendChild(deviceType);
 
     if (deviceData.arch) {
         const arch = document.createElement("p");
-        arch.textContent = `Architektur: ${deviceData.arch}`;
-        container.appendChild(arch);
+        arch.innerHTML = `<span>Architektur:</span> ${deviceData.arch}`;
+        text.appendChild(arch);
     }
     if (deviceData.model.length) {
         const models = document.createElement("p");
-        models.textContent = `Modelle: ${deviceData.model.join(', ')}`;
-        container.appendChild(models);
+        models.innerHTML = `<span>Modelle:</span> ${deviceData.model.join(', ')}`;
+        text.appendChild(models);
     }
 
+    container.appendChild(text);
     return container;
 }
 
-input.addEventListener("keypress", handleEnter);
+function showMore(deviceList, moreButton) {
+    const items = deviceList.querySelectorAll("li");
+    const showAll = moreButton.textContent === "Mehr anzeigen";
+
+    items.forEach((item, index) => {
+        if (index >= 3) {
+            item.classList.toggle("hidden", !showAll);
+        }
+    });
+
+    if (showAll) {
+        moreButton.textContent = "Weniger anzeigen";
+    } else {
+        moreButton.textContent = "Mehr anzeigen";
+    }
+}
 
 async function request(URL) {
     const response = await fetch(URL);
