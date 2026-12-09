@@ -234,6 +234,13 @@ a.button {
   color: dimgray;
 }
 
+.term {
+  background-color: whitesmoke;
+  border-radius: 12px;
+  padding: 12px 15px;
+  font-size: 15px;
+}
+
 section ul {
   max-width: 700px;
   padding-left: 20px;
@@ -246,6 +253,10 @@ main li a {
 
 section li {
   margin-bottom: 8px;
+}
+
+main li a {
+  overflow-wrap: anywhere;
 }
 
 .bar-list {
