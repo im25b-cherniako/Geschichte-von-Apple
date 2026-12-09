@@ -64,6 +64,10 @@ main section {
   border-bottom: 1px solid lightgray;
 }
 
+section[id] {
+  scroll-margin-top: 8em;
+}
+
 main section:last-child {
   border-bottom: none;
 }
