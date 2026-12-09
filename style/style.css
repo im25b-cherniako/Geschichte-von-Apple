@@ -499,8 +499,25 @@ section li {
 }
 
 @media (max-width: 720px) {
+  nav.top .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 0.4em 0.8em;
+    padding-top: 0.8em;
+    padding-bottom: 0.8em;
+  }
+
+  nav.top a {
+    font-size: 13px;
+  }
+
+  nav.top a.brand {
+    margin-right: 0;
+  }
+
   h1 {
-    font-size: 40px;
+    font-size: 32px;
+    hyphens: auto;
   }
 
   h2 {
@@ -527,9 +544,27 @@ section li {
     height: 95px;
   }
 
+  .search-card {
+    padding: 1em;
+  }
+
+  .search-card h3 {
+    margin-left: 0.5em;
+  }
+
   .deviceList {
     flex-direction: column;
     align-items: flex-start;
+    gap: 1em;
+    padding: 1em;
+  }
+
+  .deviceList img {
+    width: 100%;
+  }
+
+  .device-text span {
+    width: 6.5em;
   }
 
   .device-text {
@@ -537,32 +572,41 @@ section li {
     border-left: none;
   }
 
+  .bar-row {
+    flex-wrap: wrap;
+    gap: 0.3em 0.8em;
+  }
+
   .bar-row .name {
-    width: 110px;
-    font-size: 13px;
+    width: 100%;
   }
 
   .timeline {
-    background-position: 2.5em 0;
+    background-position: 1.625em 0;
   }
 
   .station,
   .station.r {
     flex-direction: column;
     align-items: flex-start;
-    padding-left: 6em;
+    padding-left: 4em;
   }
 
   .yr {
-    top: 2em;
-    left: 2.5em;
+    top: 1em;
+    left: 1.75em;
     translate: -50% 0;
+    width: 3.5em;
+    line-height: 3.5em;
   }
 
   .entry,
   .station.r .entry {
     width: 100%;
-    flex-direction: row;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5em;
+    padding: 0.5em;
     text-align: left;
   }
 
@@ -573,5 +617,17 @@ section li {
 
   .title {
     font-size: 1.4em;
+  }
+
+  [popover] {
+    max-width: 90%;
+  }
+
+  .footer nav {
+    gap: 1.5em;
+  }
+
+  .footer a {
+    padding: 0.5em 0;
   }
 }
