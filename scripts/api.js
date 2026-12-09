@@ -2,24 +2,35 @@ const URL = "https://api.appledb.dev";
 const info = document.getElementsByClassName("results")[0];
 const input = document.getElementsByClassName("product-input")[0];
 const typeFilter = document.getElementsByClassName("type-filter")[0];
+const searchButton = document.getElementsByClassName("search-button")[0];
 
 let foundDevices = [];
 let images = [];
 
 input.addEventListener("keypress", handleEnter);
+searchButton.addEventListener("click", search);
 typeFilter.addEventListener("change", filterByType);
 
-async function handleEnter(event) {
+function handleEnter(event) {
     if (event.key === "Enter") {
+        search();
+    }
+}
+
+async function search() {
+    info.innerHTML = '<p class="no-results">Suche läuft ...</p>';
+
+    try {
         const devices = await getDevices();
         images = await getImages();
-        const value = event.target.value;
 
-        foundDevices = filterDevice(value, devices);
+        foundDevices = filterDevice(input.value, devices);
         foundDevices.sort((a, b) => a.type.localeCompare(b.type));
 
         fillTypeFilter(foundDevices);
         showDevices(foundDevices);
+    } catch (error) {
+        info.innerHTML = '<p class="no-results">Die Suche ist gerade nicht möglich. Bitte prüfe deine Internetverbindung.</p>';
     }
 }
 
