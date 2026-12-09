@@ -1,46 +1,89 @@
 const URL = "https://api.appledb.dev";
-const info = document.getElementsByClassName("search-card")[0];
+const info = document.getElementsByClassName("results")[0];
 const input = document.getElementsByClassName("product-input")[0];
+const typeFilter = document.getElementsByClassName("type-filter")[0];
+
+let foundDevices = [];
+let images = [];
 
 input.addEventListener("keypress", handleEnter);
+typeFilter.addEventListener("change", filterByType);
 
 async function handleEnter(event) {
     if (event.key === "Enter") {
-        [...info.children].forEach((el) => {
-            if (el !== input) el.remove();
-        });
-        
         const devices = await getDevices();
-        const images = await getImages();
+        images = await getImages();
         const value = event.target.value;
 
-        const filteredDevices = filterDevice(value, devices);
+        foundDevices = filterDevice(value, devices);
+        foundDevices.sort((a, b) => a.type.localeCompare(b.type));
 
-        
-        const h3 = document.createElement("h3");
-        h3.textContent = "Ihre Produkte:";
+        fillTypeFilter(foundDevices);
+        showDevices(foundDevices);
+    }
+}
 
-        const deviceList = document.createElement("ul");
+function fillTypeFilter(devices) {
+    typeFilter.innerHTML = '<option value="">Alle Typen</option>';
+    const types = [];
 
-        filteredDevices.forEach((element, index) => {
-            const image = findImage(images, element.imageKey);
-            const imageUrl = getImage(image);
-            const container = displayDevice(element, imageUrl);
-            if (index >= 3) {
-                container.classList.add("hidden");
-            }
-            deviceList.appendChild(container);
-        })
-        info.appendChild(h3);
-        info.appendChild(deviceList);
-
-        if (filteredDevices.length > 3) {
-            const moreButton = document.createElement("button");
-            moreButton.className = "more-button";
-            moreButton.textContent = "Mehr anzeigen";
-            moreButton.addEventListener("click", () => showMore(deviceList, moreButton));
-            info.appendChild(moreButton);
+    devices.forEach((device) => {
+        if (!types.includes(device.type)) {
+            types.push(device.type);
         }
+    });
+
+    types.forEach((type) => {
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = type;
+        typeFilter.appendChild(option);
+    });
+}
+
+function filterByType() {
+    if (typeFilter.value === "") {
+        showDevices(foundDevices);
+    } else {
+        const result = foundDevices.filter((device) => device.type === typeFilter.value);
+        showDevices(result);
+    }
+}
+
+function showDevices(devices) {
+    info.innerHTML = "";
+
+    if (devices.length === 0) {
+        const noResults = document.createElement("p");
+        noResults.className = "no-results";
+        noResults.textContent = "Leider wurde kein Produkt gefunden.";
+        info.appendChild(noResults);
+        return;
+    }
+
+    const h3 = document.createElement("h3");
+    h3.textContent = "Ihre Produkte:";
+
+    const deviceList = document.createElement("ul");
+
+    devices.forEach((element, index) => {
+        const image = findImage(images, element.imageKey);
+        const imageUrl = getImage(image);
+        const container = displayDevice(element, imageUrl);
+        if (index >= 3) {
+            container.classList.add("hidden");
+        }
+        deviceList.appendChild(container);
+    })
+    info.appendChild(h3);
+    info.appendChild(deviceList);
+
+    if (devices.length > 3) {
+        const moreButton = document.createElement("button");
+        moreButton.className = "more-button";
+        moreButton.textContent = "Mehr anzeigen";
+        moreButton.addEventListener("click", () => showMore(deviceList, moreButton));
+        info.appendChild(moreButton);
     }
 }
 
